@@ -1,58 +1,73 @@
 package io.github.osvaldojrfaria.billing.controller;
 
 import io.github.osvaldojrfaria.billing.service.NotFoundException;
-import jakarta.servlet.http.HttpServletRequest;
+import io.github.osvaldojrfaria.billing.service.RatesUnavailableException;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.util.Date;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import org.springframework.beans.TypeMismatchException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.ServletWebRequest;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
-@ControllerAdvice
-public class ErrorHandler {
+/** Errors as RFC 9457 problem details, which also carry the fields that clients already read. */
+@RestControllerAdvice
+class ErrorHandler extends ResponseEntityExceptionHandler {
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<Map<String, Object>> handle(Exception e) {
-        if (e instanceof NotFoundException) {
-            return error(HttpStatus.NOT_FOUND, e.getMessage());
-        } else if (e instanceof IllegalArgumentException) {
-            return error(HttpStatus.BAD_REQUEST, e.getMessage());
-        } else if (e instanceof IllegalStateException) {
-            return error(HttpStatus.CONFLICT, e.getMessage());
-        } else if (e instanceof MethodArgumentNotValidException exception) {
-            String field = exception.getBindingResult().getFieldErrors().getFirst().getField();
-            return error(HttpStatus.BAD_REQUEST, "Invalid field: " + field);
-        }
-        if (e instanceof MethodArgumentTypeMismatchException mismatch && mismatch.getRequiredType() == LocalDate.class) {
-            return error(HttpStatus.BAD_REQUEST, "Invalid date: " + mismatch.getValue());
-        }
-        e.printStackTrace();
-        return error(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+    @ExceptionHandler
+    ResponseEntity<Object> handle(RuntimeException e, WebRequest request) {
+        return switch (e) {
+            case NotFoundException _ -> error(e, HttpStatus.NOT_FOUND, e.getMessage(), request);
+            case IllegalArgumentException _ -> error(e, HttpStatus.BAD_REQUEST, e.getMessage(), request);
+            case IllegalStateException _ -> error(e, HttpStatus.CONFLICT, e.getMessage(), request);
+            case RatesUnavailableException _ -> {
+                logger.warn(e.getMessage(), e);
+                yield error(e, HttpStatus.BAD_GATEWAY, e.getMessage(), request);
+            }
+            default -> {
+                // The log gets the cause; the client only learns that it failed.
+                logger.error("Request failed", e);
+                yield error(e, HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong", request);
+            }
+        };
     }
 
-    /** Since Spring 6.1 an unknown path is an exception, and the handler above would answer 500. */
-    @ExceptionHandler(NoResourceFoundException.class)
-    public ResponseEntity<Map<String, Object>> handle(NoResourceFoundException e, HttpServletRequest request) {
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("timestamp", new Date());
-        body.put("status", HttpStatus.NOT_FOUND.value());
-        body.put("error", HttpStatus.NOT_FOUND.getReasonPhrase());
-        body.put("path", request.getRequestURI());
-        return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        var field = e.getBindingResult().getFieldErrors().getFirst().getField();
+        return error(e, HttpStatus.BAD_REQUEST, "Invalid field: " + field, request);
     }
 
-    private ResponseEntity<Map<String, Object>> error(HttpStatus status, String message) {
-        Map<String, Object> body = new LinkedHashMap<String, Object>();
-        body.put("timestamp", new Date());
-        body.put("status", status.value());
-        body.put("error", status.getReasonPhrase());
-        body.put("message", message);
-        return new ResponseEntity<Map<String, Object>>(body, status);
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(
+            TypeMismatchException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        var what = e.getRequiredType() == LocalDate.class ? "Invalid date: " : "Invalid value: ";
+        return error(e, HttpStatus.BAD_REQUEST, what + e.getValue(), request);
+    }
+
+    private ResponseEntity<Object> error(Exception e, HttpStatus status, String message, WebRequest request) {
+        var problem = ProblemDetail.forStatusAndDetail(status, message);
+        return handleExceptionInternal(e, problem, new HttpHeaders(), status, request);
+    }
+
+    /** Every error leaves through here, Spring's own included. */
+    @Override
+    protected ResponseEntity<Object> createResponseEntity(
+            Object body, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        if (body instanceof ProblemDetail problem) {
+            problem.setProperty("timestamp", Instant.now());
+            problem.setProperty("error", problem.getTitle());
+            problem.setProperty("message", problem.getDetail());
+            problem.setProperty("path", ((ServletWebRequest) request).getRequest().getRequestURI());
+        }
+        return super.createResponseEntity(body, headers, status, request);
     }
 }

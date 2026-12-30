@@ -1,10 +1,13 @@
 {
   "status" : 409,
-  "type" : "application/json",
+  "type" : "application/problem+json",
   "body" : {
-    "timestamp" : "<now>",
+    "detail" : "Invoice is PAID",
     "status" : 409,
+    "title" : "Conflict",
+    "timestamp" : "<now>",
     "error" : "Conflict",
-    "message" : "Invoice is PAID"
+    "message" : "Invoice is PAID",
+    "path" : "/api/invoices/121/payments"
   }
 }

@@ -1,0 +1,13 @@
+{
+  "status" : 404,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "No static resource api/nothing.",
+    "status" : 404,
+    "title" : "Not Found",
+    "timestamp" : "<now>",
+    "error" : "Not Found",
+    "message" : "No static resource api/nothing.",
+    "path" : "/api/nothing"
+  }
+}

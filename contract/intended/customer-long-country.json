@@ -1,0 +1,13 @@
+{
+  "status" : 400,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "Invalid field: country",
+    "status" : 400,
+    "title" : "Bad Request",
+    "timestamp" : "<now>",
+    "error" : "Bad Request",
+    "message" : "Invalid field: country",
+    "path" : "/api/customers"
+  }
+}

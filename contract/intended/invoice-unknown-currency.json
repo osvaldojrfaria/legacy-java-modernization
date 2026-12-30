@@ -1,0 +1,13 @@
+{
+  "status" : 400,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "Unknown currency: XXX",
+    "status" : 400,
+    "title" : "Bad Request",
+    "timestamp" : "<now>",
+    "error" : "Bad Request",
+    "message" : "Unknown currency: XXX",
+    "path" : "/api/invoices/1"
+  }
+}

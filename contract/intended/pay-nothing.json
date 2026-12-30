@@ -1,0 +1,13 @@
+{
+  "status" : 400,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "Amount must be between 0.01 and 164.32",
+    "status" : 400,
+    "title" : "Bad Request",
+    "timestamp" : "<now>",
+    "error" : "Bad Request",
+    "message" : "Amount must be between 0.01 and 164.32",
+    "path" : "/api/invoices/121/payments"
+  }
+}

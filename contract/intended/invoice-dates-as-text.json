@@ -1,0 +1,13 @@
+{
+  "status" : 400,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "Failed to read request",
+    "status" : 400,
+    "title" : "Bad Request",
+    "timestamp" : "<now>",
+    "error" : "Bad Request",
+    "message" : "Failed to read request",
+    "path" : "/api/invoices"
+  }
+}

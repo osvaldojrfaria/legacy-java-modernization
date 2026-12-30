@@ -1,6 +1,7 @@
 package io.github.osvaldojrfaria.billing.contract;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.net.http.HttpResponse;
 import java.nio.file.Files;
@@ -83,6 +84,21 @@ class ContractTest {
         assertThat(same(answer, want))
                 .withFailMessage(() -> "%s: expected %s%nbut got %s".formatted(expected, want, answer))
                 .isTrue();
+    }
+
+    /** An error may say more than it did, or have a better status. What clients read is still there. */
+    @ParameterizedTest
+    @MethodSource("cases")
+    void errorsOnlyGainFields(Case request) throws Exception {
+        var file = Path.of("intended", request.name() + ".json");
+        assumeTrue(Files.exists(file));
+        var before = JSON.readTree(Path.of("golden", request.name() + ".json"));
+        var after = JSON.readTree(file);
+        if (before.path("status").asInt() < 400 || after.path("status").asInt() < 400) return;
+        assertThat(after.path("body").propertyNames()).containsAll(before.path("body").propertyNames());
+        if (before.path("status").equals(after.path("status")))
+            before.path("body").properties().forEach(field ->
+                    assertThat(after.path("body").path(field.getKey())).isEqualTo(field.getValue()));
     }
 
     /** Numbers by value: 10.0 and 10.00 are the same to whoever reads JSON. */

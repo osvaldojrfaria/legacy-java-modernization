@@ -1,0 +1,13 @@
+{
+  "status" : 409,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "Invoice has payments",
+    "status" : 409,
+    "title" : "Conflict",
+    "timestamp" : "<now>",
+    "error" : "Conflict",
+    "message" : "Invoice has payments",
+    "path" : "/api/invoices/121/cancel"
+  }
+}

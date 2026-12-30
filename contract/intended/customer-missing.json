@@ -1,0 +1,13 @@
+{
+  "status" : 404,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "Customer not found: 999",
+    "status" : 404,
+    "title" : "Not Found",
+    "timestamp" : "<now>",
+    "error" : "Not Found",
+    "message" : "Customer not found: 999",
+    "path" : "/api/customers/999"
+  }
+}

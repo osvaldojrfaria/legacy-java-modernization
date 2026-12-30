@@ -1,10 +1,13 @@
 {
   "status" : 400,
-  "type" : "application/json",
+  "type" : "application/problem+json",
   "body" : {
-    "timestamp" : "<now>",
+    "detail" : "Invalid date: 2026-06-31",
     "status" : 400,
+    "title" : "Bad Request",
+    "timestamp" : "<now>",
     "error" : "Bad Request",
-    "message" : "Invalid date: 2026-06-31"
+    "message" : "Invalid date: 2026-06-31",
+    "path" : "/api/customers/2/statement"
   }
 }

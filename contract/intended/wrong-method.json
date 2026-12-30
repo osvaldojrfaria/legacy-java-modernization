@@ -1,0 +1,13 @@
+{
+  "status" : 405,
+  "type" : "application/problem+json",
+  "body" : {
+    "detail" : "Method 'DELETE' is not supported.",
+    "status" : 405,
+    "title" : "Method Not Allowed",
+    "timestamp" : "<now>",
+    "error" : "Method Not Allowed",
+    "message" : "Method 'DELETE' is not supported.",
+    "path" : "/api/customers/1"
+  }
+}
