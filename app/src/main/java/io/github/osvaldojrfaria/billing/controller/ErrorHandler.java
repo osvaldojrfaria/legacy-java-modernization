@@ -1,6 +1,7 @@
 package io.github.osvaldojrfaria.billing.controller;
 
 import io.github.osvaldojrfaria.billing.service.NotFoundException;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -9,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @ControllerAdvice
 public class ErrorHandler {
@@ -21,12 +23,23 @@ public class ErrorHandler {
             return error(HttpStatus.BAD_REQUEST, e.getMessage());
         } else if (e instanceof IllegalStateException) {
             return error(HttpStatus.CONFLICT, e.getMessage());
-        } else if (e instanceof MethodArgumentNotValidException) {
-            String field = ((MethodArgumentNotValidException) e).getBindingResult().getFieldErrors().get(0).getField();
+        } else if (e instanceof MethodArgumentNotValidException exception) {
+            String field = exception.getBindingResult().getFieldErrors().get(0).getField();
             return error(HttpStatus.BAD_REQUEST, "Invalid field: " + field);
         }
         e.printStackTrace();
         return error(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());
+    }
+
+    /** Since Spring 6.1 an unknown path is an exception, and the handler above would answer 500. */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<Map<String, Object>> handle(NoResourceFoundException e, HttpServletRequest request) {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("timestamp", new Date());
+        body.put("status", HttpStatus.NOT_FOUND.value());
+        body.put("error", HttpStatus.NOT_FOUND.getReasonPhrase());
+        body.put("path", request.getRequestURI());
+        return new ResponseEntity<>(body, HttpStatus.NOT_FOUND);
     }
 
     private ResponseEntity<Map<String, Object>> error(HttpStatus status, String message) {

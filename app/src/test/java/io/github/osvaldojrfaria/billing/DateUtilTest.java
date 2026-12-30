@@ -1,9 +1,10 @@
 package io.github.osvaldojrfaria.billing;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import io.github.osvaldojrfaria.billing.util.DateUtil;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class DateUtilTest {
 
@@ -17,8 +18,9 @@ public class DateUtilTest {
         assertEquals(30, DateUtil.daysBetween(DateUtil.parse("2026-06-01"), DateUtil.parse("2026-07-01")));
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void refusesText() {
-        DateUtil.parse("tomorrow");
+        assertThrows(IllegalArgumentException.class, () ->
+            DateUtil.parse("tomorrow"));
     }
 }

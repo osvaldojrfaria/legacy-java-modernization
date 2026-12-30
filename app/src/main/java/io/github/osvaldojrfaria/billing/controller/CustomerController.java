@@ -5,14 +5,15 @@ import io.github.osvaldojrfaria.billing.dto.InvoiceDTO;
 import io.github.osvaldojrfaria.billing.service.CustomerService;
 import io.github.osvaldojrfaria.billing.service.InvoiceService;
 import java.util.List;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -26,22 +27,22 @@ public class CustomerController {
     @Autowired
     private InvoiceService invoiceService;
 
-    @RequestMapping(method = RequestMethod.GET)
+    @GetMapping
     public List<CustomerDTO> search(@RequestParam(required = false) String name) {
         return customerService.search(name);
     }
 
-    @RequestMapping(value = "/{id}", method = RequestMethod.GET)
+    @GetMapping("/{id}")
     public CustomerDTO find(@PathVariable Long id) {
         return customerService.find(id);
     }
 
-    @RequestMapping(method = RequestMethod.POST)
+    @PostMapping
     public ResponseEntity<CustomerDTO> create(@Valid @RequestBody CustomerDTO dto) {
         return new ResponseEntity<CustomerDTO>(customerService.create(dto), HttpStatus.CREATED);
     }
 
-    @RequestMapping(value = "/{id}/statement", method = RequestMethod.GET)
+    @GetMapping("/{id}/statement")
     public List<InvoiceDTO> statement(@PathVariable Long id, @RequestParam String from, @RequestParam String to) {
         return invoiceService.statement(id, from, to);
     }
