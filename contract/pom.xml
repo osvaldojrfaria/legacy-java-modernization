@@ -14,6 +14,8 @@
         <target.java>java</target.java>
         <target.timezone>UTC</target.timezone>
         <golden.update>false</golden.update>
+        <!-- true: also shows the race conditions of the legacy application (it fails). -->
+        <race>false</race>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -75,6 +77,7 @@
                         <target.java>${target.java}</target.java>
                         <target.timezone>${target.timezone}</target.timezone>
                         <golden.update>${golden.update}</golden.update>
+                        <race>${race}</race>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>

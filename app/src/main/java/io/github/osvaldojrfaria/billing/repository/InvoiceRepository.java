@@ -5,14 +5,18 @@ import jakarta.persistence.LockModeType;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 
 public interface InvoiceRepository extends JpaRepository<Invoice, Long> {
 
+    @EntityGraph(attributePaths = {"customer", "payments"})
     List<Invoice> findByCustomerIdAndIssueDateBetweenOrderByIssueDateAscIdAsc(Long customerId, LocalDate from, LocalDate to);
 
+    /** With what the report reads, in one query instead of one more per invoice. */
+    @EntityGraph(attributePaths = {"customer", "payments"})
     @Query("select i from Invoice i where i.status = OPEN and i.dueDate < :date order by i.id")
     List<Invoice> findOverdue(LocalDate date);
 
