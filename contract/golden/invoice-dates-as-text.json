@@ -5,6 +5,6 @@
     "timestamp" : "<now>",
     "status" : 500,
     "error" : "Internal Server Error",
-    "message" : "JSON parse error: Cannot deserialize value of type `java.util.Date` from String \"soon\": not a valid representation (error: Failed to parse Date value 'soon': Unparseable date: \"soon\"); nested exception is com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `java.util.Date` from String \"soon\": not a valid representation (error: Failed to parse Date value 'soon': Unparseable date: \"soon\")\n at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 51] (through reference chain: io.github.osvaldojrfaria.billing.dto.InvoiceDTO[\"issueDate\"])"
+    "message" : "<internals>"
   }
 }

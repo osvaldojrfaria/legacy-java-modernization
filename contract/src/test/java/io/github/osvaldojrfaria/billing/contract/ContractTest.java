@@ -2,6 +2,7 @@ package io.github.osvaldojrfaria.billing.contract;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.net.http.HttpResponse;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -66,7 +67,7 @@ class ContractTest {
         var answer = JSON.createObjectNode();
         answer.put("status", response.statusCode());
         answer.put("type", response.headers().firstValue("Content-Type").orElse(""));
-        answer.set("body", withoutTimestamp(response.body()));
+        answer.set("body", stable(response));
 
         var golden = Path.of("golden", request.name() + ".json");
         var intended = Path.of("intended", request.name() + ".json");
@@ -90,10 +91,14 @@ class ContractTest {
                 (x, y) -> x.isNumber() && y.isNumber() ? x.decimalValue().compareTo(y.decimalValue()) : x.equals(y) ? 0 : 1, b);
     }
 
-    private static JsonNode withoutTimestamp(String body) {
-        if (body.isEmpty()) return JSON.nullNode();
-        var json = JSON.readTree(body);
-        if (json instanceof ObjectNode object && object.has("timestamp")) object.put("timestamp", "<now>");
+    /** Leaves out what no client can rely on: the time, and the wording of an unexpected failure. */
+    private static JsonNode stable(HttpResponse<String> response) {
+        if (response.body().isEmpty()) return JSON.nullNode();
+        var json = JSON.readTree(response.body());
+        if (json instanceof ObjectNode object) {
+            if (object.has("timestamp")) object.put("timestamp", "<now>");
+            if (response.statusCode() == 500 && object.has("message")) object.put("message", "<internals>");
+        }
         return json;
     }
 }
