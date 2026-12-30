@@ -24,7 +24,7 @@ public class ErrorHandler {
         } else if (e instanceof IllegalStateException) {
             return error(HttpStatus.CONFLICT, e.getMessage());
         } else if (e instanceof MethodArgumentNotValidException exception) {
-            String field = exception.getBindingResult().getFieldErrors().get(0).getField();
+            String field = exception.getBindingResult().getFieldErrors().getFirst().getField();
             return error(HttpStatus.BAD_REQUEST, "Invalid field: " + field);
         }
         e.printStackTrace();
