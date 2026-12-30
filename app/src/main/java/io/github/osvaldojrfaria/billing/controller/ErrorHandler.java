@@ -2,6 +2,7 @@ package io.github.osvaldojrfaria.billing.controller;
 
 import io.github.osvaldojrfaria.billing.service.NotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @ControllerAdvice
@@ -26,6 +28,9 @@ public class ErrorHandler {
         } else if (e instanceof MethodArgumentNotValidException exception) {
             String field = exception.getBindingResult().getFieldErrors().getFirst().getField();
             return error(HttpStatus.BAD_REQUEST, "Invalid field: " + field);
+        }
+        if (e instanceof MethodArgumentTypeMismatchException mismatch && mismatch.getRequiredType() == LocalDate.class) {
+            return error(HttpStatus.BAD_REQUEST, "Invalid date: " + mismatch.getValue());
         }
         e.printStackTrace();
         return error(HttpStatus.INTERNAL_SERVER_ERROR, e.getMessage());

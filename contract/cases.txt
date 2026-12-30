@@ -54,5 +54,7 @@ cancel                   | POST /api/invoices/122/cancel
 cancel-again             | POST /api/invoices/122/cancel
 cancel-missing           | POST /api/invoices/999/cancel
 
+invoice-date-with-time   | POST /api/invoices | {"customerId": 1, "currency": "USD", "issueDate": "2026-11-02T23:30:00Z", "lines": [{"description": "Setup", "quantity": 1, "unitPrice": 10, "taxRate": 0}]}
+
 unknown-path             | GET /api/nothing
 wrong-method             | DELETE /api/customers/1

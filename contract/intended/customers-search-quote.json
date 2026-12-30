@@ -1,0 +1,10 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : [ {
+    "id" : 9,
+    "name" : "O'Neill Bikes",
+    "email" : "shop@oneill.example",
+    "country" : "IE"
+  } ]
+}

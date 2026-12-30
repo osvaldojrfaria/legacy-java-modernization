@@ -1,155 +1,159 @@
 package io.github.osvaldojrfaria.billing.model;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
+/** An invoice and its rules: what it adds up to, when it can be paid and when it can be cancelled. */
 @Entity
 public class Invoice {
+
+    public enum Status {
+        OPEN,
+        PAID,
+        CANCELLED
+    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String number;
+
     @ManyToOne
     private Customer customer;
+
     private String currency;
-    @Temporal(TemporalType.DATE)
-    private Date issueDate;
-    @Temporal(TemporalType.DATE)
-    private Date dueDate;
-    private String status;
-    private Double net;
-    private Double tax;
-    private Double total;
+    private LocalDate issueDate;
+    private LocalDate dueDate;
+
+    @Enumerated(EnumType.STRING)
+    private Status status = Status.OPEN;
+
+    private Double net = 0.0;
+    private Double tax = 0.0;
+    private Double total = 0.0;
     private Double exchangeRate;
-    private Double totalUsd;
+    private Double totalUsd = 0.0;
+
     @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL)
     @OrderBy("id")
-    private List<InvoiceLine> lines = new ArrayList<InvoiceLine>();
+    private List<InvoiceLine> lines = new ArrayList<>();
+
     @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL)
     @OrderBy("id")
-    private List<Payment> payments = new ArrayList<Payment>();
+    private List<Payment> payments = new ArrayList<>();
+
+    protected Invoice() {}
+
+    public Invoice(
+            String number, Customer customer, String currency, Double exchangeRate, LocalDate issueDate, LocalDate dueDate) {
+        this.number = number;
+        this.customer = customer;
+        this.currency = currency;
+        this.exchangeRate = exchangeRate;
+        this.issueDate = issueDate;
+        this.dueDate = dueDate;
+    }
+
+    public void add(String description, Integer quantity, Double unitPrice, Double taxRate) {
+        var line = new InvoiceLine(this, description, quantity, unitPrice, taxRate);
+        lines.add(line);
+        net = Money.round(net + line.total());
+        tax = Money.round(tax + line.tax());
+        total = Money.round(net + tax);
+        totalUsd = Money.round(total * exchangeRate);
+    }
+
+    public void pay(LocalDate paidOn, Double amount) {
+        requireOpen();
+        if (amount <= 0 || amount > balance())
+            throw new IllegalArgumentException("Amount must be between 0.01 and " + balance());
+        payments.add(new Payment(this, paidOn, amount));
+        if (paid() == total) status = Status.PAID;
+    }
+
+    public void cancel() {
+        requireOpen();
+        if (!payments.isEmpty()) throw new IllegalStateException("Invoice has payments");
+        status = Status.CANCELLED;
+    }
+
+    private void requireOpen() {
+        if (status != Status.OPEN) throw new IllegalStateException("Invoice is " + status);
+    }
+
+    public Double paid() {
+        return Money.round(payments.stream().mapToDouble(Payment::amount).sum());
+    }
+
+    public Double balance() {
+        return Money.round(total - paid());
+    }
 
     public Long getId() {
         return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getNumber() {
         return number;
     }
 
-    public void setNumber(String number) {
-        this.number = number;
-    }
-
     public Customer getCustomer() {
         return customer;
-    }
-
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
     }
 
     public String getCurrency() {
         return currency;
     }
 
-    public void setCurrency(String currency) {
-        this.currency = currency;
-    }
-
-    public Date getIssueDate() {
+    public LocalDate getIssueDate() {
         return issueDate;
     }
 
-    public void setIssueDate(Date issueDate) {
-        this.issueDate = issueDate;
-    }
-
-    public Date getDueDate() {
+    public LocalDate getDueDate() {
         return dueDate;
     }
 
-    public void setDueDate(Date dueDate) {
-        this.dueDate = dueDate;
-    }
-
-    public String getStatus() {
+    public Status getStatus() {
         return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     public Double getNet() {
         return net;
     }
 
-    public void setNet(Double net) {
-        this.net = net;
-    }
-
     public Double getTax() {
         return tax;
-    }
-
-    public void setTax(Double tax) {
-        this.tax = tax;
     }
 
     public Double getTotal() {
         return total;
     }
 
-    public void setTotal(Double total) {
-        this.total = total;
-    }
-
     public Double getExchangeRate() {
         return exchangeRate;
-    }
-
-    public void setExchangeRate(Double exchangeRate) {
-        this.exchangeRate = exchangeRate;
     }
 
     public Double getTotalUsd() {
         return totalUsd;
     }
 
-    public void setTotalUsd(Double totalUsd) {
-        this.totalUsd = totalUsd;
-    }
-
     public List<InvoiceLine> getLines() {
         return lines;
     }
 
-    public void setLines(List<InvoiceLine> lines) {
-        this.lines = lines;
-    }
-
     public List<Payment> getPayments() {
         return payments;
-    }
-
-    public void setPayments(List<Payment> payments) {
-        this.payments = payments;
     }
 }

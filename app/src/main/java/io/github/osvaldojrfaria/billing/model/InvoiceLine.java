@@ -12,58 +12,46 @@ public class InvoiceLine {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @ManyToOne
     private Invoice invoice;
+
     private String description;
     private Integer quantity;
     private Double unitPrice;
     private Double taxRate;
 
-    public Long getId() {
-        return id;
-    }
+    protected InvoiceLine() {}
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public Invoice getInvoice() {
-        return invoice;
-    }
-
-    public void setInvoice(Invoice invoice) {
+    InvoiceLine(Invoice invoice, String description, Integer quantity, Double unitPrice, Double taxRate) {
         this.invoice = invoice;
+        this.description = description;
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
+        this.taxRate = taxRate;
     }
 
-    public String getDescription() {
+    public String description() {
         return description;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public Integer getQuantity() {
+    public Integer quantity() {
         return quantity;
     }
 
-    public void setQuantity(Integer quantity) {
-        this.quantity = quantity;
-    }
-
-    public Double getUnitPrice() {
+    public Double unitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(Double unitPrice) {
-        this.unitPrice = unitPrice;
-    }
-
-    public Double getTaxRate() {
+    public Double taxRate() {
         return taxRate;
     }
 
-    public void setTaxRate(Double taxRate) {
-        this.taxRate = taxRate;
+    public Double total() {
+        return Money.round(quantity * unitPrice);
+    }
+
+    Double tax() {
+        return Money.round(quantity * unitPrice * taxRate / 100);
     }
 }
