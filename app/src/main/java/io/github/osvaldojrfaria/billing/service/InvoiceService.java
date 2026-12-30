@@ -49,6 +49,7 @@ public class InvoiceService {
     @Transactional
     public InvoiceView create(InvoiceRequest request) {
         var customer = customers.load(request.customerId());
+        invoices.lockNumbers();
         var invoice = new Invoice(
                 "INV-%05d".formatted(invoices.count() + 1),
                 customer,
@@ -63,14 +64,14 @@ public class InvoiceService {
 
     @Transactional
     public InvoiceView pay(Long id, PaymentRequest request) {
-        var invoice = load(id);
+        var invoice = loadForUpdate(id);
         invoice.pay(request.paidOn(), request.amount());
         return InvoiceView.of(invoice);
     }
 
     @Transactional
     public InvoiceView cancel(Long id) {
-        var invoice = load(id);
+        var invoice = loadForUpdate(id);
         invoice.cancel();
         return InvoiceView.of(invoice);
     }
@@ -86,5 +87,9 @@ public class InvoiceService {
 
     private Invoice load(Long id) {
         return invoices.findById(id).orElseThrow(() -> new NotFoundException("Invoice not found: " + id));
+    }
+
+    private Invoice loadForUpdate(Long id) {
+        return invoices.findForUpdate(id).orElseThrow(() -> new NotFoundException("Invoice not found: " + id));
     }
 }

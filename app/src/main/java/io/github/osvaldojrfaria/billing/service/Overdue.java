@@ -3,6 +3,7 @@ package io.github.osvaldojrfaria.billing.service;
 import io.github.osvaldojrfaria.billing.dto.OverdueView;
 import io.github.osvaldojrfaria.billing.model.Invoice;
 import io.github.osvaldojrfaria.billing.model.Money;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.stream.Collector;
@@ -14,11 +15,11 @@ final class Overdue {
     private Long customerId;
     private String customerName;
     private int invoices;
-    private double upTo30;
-    private double upTo60;
-    private double upTo90;
-    private double over90;
-    private double lateFee;
+    private BigDecimal upTo30 = BigDecimal.ZERO;
+    private BigDecimal upTo60 = BigDecimal.ZERO;
+    private BigDecimal upTo90 = BigDecimal.ZERO;
+    private BigDecimal over90 = BigDecimal.ZERO;
+    private BigDecimal lateFee = BigDecimal.ZERO;
 
     private Overdue(LocalDate date) {
         this.date = date;
@@ -33,16 +34,17 @@ final class Overdue {
         customerName = invoice.getCustomer().getName();
         invoices++;
         var days = ChronoUnit.DAYS.between(invoice.getDueDate(), date);
-        var balance = Money.round(invoice.balance() * invoice.getExchangeRate());
-        if (days <= 30) upTo30 += balance;
-        else if (days <= 60) upTo60 += balance;
-        else if (days <= 90) upTo90 += balance;
-        else over90 += balance;
-        lateFee += lateFee(balance, days);
+        var balance = Money.round(invoice.balance().multiply(invoice.getExchangeRate()));
+        if (days <= 30) upTo30 = upTo30.add(balance);
+        else if (days <= 60) upTo60 = upTo60.add(balance);
+        else if (days <= 90) upTo90 = upTo90.add(balance);
+        else over90 = over90.add(balance);
+        lateFee = lateFee.add(lateFee(balance, days));
     }
 
-    static double lateFee(double balance, long days) {
-        return Money.round(balance * 0.02 + balance * 0.01 * days / 30);
+    /** balance * (2% + 1% * days / 30), with the only division at the end. */
+    static BigDecimal lateFee(BigDecimal balance, long days) {
+        return Money.divide(balance.multiply(BigDecimal.valueOf(60 + days)), BigDecimal.valueOf(3000));
     }
 
     private OverdueView view() {
@@ -50,12 +52,12 @@ final class Overdue {
                 customerId,
                 customerName,
                 invoices,
-                Money.round(upTo30),
-                Money.round(upTo60),
-                Money.round(upTo90),
-                Money.round(over90),
-                Money.round(lateFee),
-                Money.round(upTo30 + upTo60 + upTo90 + over90 + lateFee));
+                upTo30,
+                upTo60,
+                upTo90,
+                over90,
+                lateFee,
+                upTo30.add(upTo60).add(upTo90).add(over90).add(lateFee));
     }
 
     private Overdue noMerge(Overdue other) {

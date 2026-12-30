@@ -1,5 +1,6 @@
 package io.github.osvaldojrfaria.billing.service;
 
+import java.math.BigDecimal;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -17,9 +18,9 @@ public class RateService {
         this.url = url;
     }
 
-    public double toUsd(String currency) {
-        if (currency.equals("USD")) return 1;
+    public BigDecimal toUsd(String currency) {
+        if (currency.equals("USD")) return BigDecimal.ONE;
         Map<?, ?> body = http.getForObject(url + "/rates/" + currency, Map.class);
-        return ((Number) body.get("usd")).doubleValue();
+        return new BigDecimal(body.get("usd").toString());
     }
 }

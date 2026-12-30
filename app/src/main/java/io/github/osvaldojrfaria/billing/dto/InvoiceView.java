@@ -4,6 +4,7 @@ import io.github.osvaldojrfaria.billing.model.Invoice;
 import io.github.osvaldojrfaria.billing.model.InvoiceLine;
 import io.github.osvaldojrfaria.billing.model.Money;
 import io.github.osvaldojrfaria.billing.model.Payment;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -17,24 +18,24 @@ public record InvoiceView(
         LocalDate issueDate,
         LocalDate dueDate,
         Invoice.Status status,
-        Double net,
-        Double tax,
-        Double total,
-        Double exchangeRate,
-        Double totalUsd,
-        Double paid,
-        Double balance,
+        BigDecimal net,
+        BigDecimal tax,
+        BigDecimal total,
+        BigDecimal exchangeRate,
+        BigDecimal totalUsd,
+        BigDecimal paid,
+        BigDecimal balance,
         List<LineView> lines,
         List<PaymentView> payments) {
 
-    public record LineView(String description, Integer quantity, Double unitPrice, Double taxRate, Double total) {
+    public record LineView(String description, Integer quantity, BigDecimal unitPrice, BigDecimal taxRate, BigDecimal total) {
 
         static LineView of(InvoiceLine line) {
             return new LineView(line.description(), line.quantity(), line.unitPrice(), line.taxRate(), line.total());
         }
     }
 
-    public record PaymentView(LocalDate paidOn, Double amount) {
+    public record PaymentView(LocalDate paidOn, BigDecimal amount) {
 
         static PaymentView of(Payment payment) {
             return new PaymentView(payment.paidOn(), payment.amount());
@@ -75,9 +76,9 @@ public record InvoiceView(
     }
 
     /** Only the total, in another currency. */
-    public InvoiceView in(String other, Double rate) {
+    public InvoiceView in(String other, BigDecimal rate) {
         return new InvoiceView(
                 id, number, customerId, customerName, other, issueDate, dueDate, status,
-                null, null, Money.round(totalUsd / rate), rate, totalUsd, null, null, null, null);
+                null, null, Money.divide(totalUsd, rate), rate, totalUsd, null, null, null, null);
     }
 }

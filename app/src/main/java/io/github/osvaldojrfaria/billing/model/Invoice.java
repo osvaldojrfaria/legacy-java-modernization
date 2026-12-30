@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,11 +41,11 @@ public class Invoice {
     @Enumerated(EnumType.STRING)
     private Status status = Status.OPEN;
 
-    private Double net = 0.0;
-    private Double tax = 0.0;
-    private Double total = 0.0;
-    private Double exchangeRate;
-    private Double totalUsd = 0.0;
+    private BigDecimal net = BigDecimal.ZERO;
+    private BigDecimal tax = BigDecimal.ZERO;
+    private BigDecimal total = BigDecimal.ZERO;
+    private BigDecimal exchangeRate;
+    private BigDecimal totalUsd = BigDecimal.ZERO;
 
     @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL)
     @OrderBy("id")
@@ -57,7 +58,7 @@ public class Invoice {
     protected Invoice() {}
 
     public Invoice(
-            String number, Customer customer, String currency, Double exchangeRate, LocalDate issueDate, LocalDate dueDate) {
+            String number, Customer customer, String currency, BigDecimal exchangeRate, LocalDate issueDate, LocalDate dueDate) {
         this.number = number;
         this.customer = customer;
         this.currency = currency;
@@ -66,21 +67,22 @@ public class Invoice {
         this.dueDate = dueDate;
     }
 
-    public void add(String description, Integer quantity, Double unitPrice, Double taxRate) {
+    public void add(String description, Integer quantity, BigDecimal unitPrice, BigDecimal taxRate) {
         var line = new InvoiceLine(this, description, quantity, unitPrice, taxRate);
         lines.add(line);
-        net = Money.round(net + line.total());
-        tax = Money.round(tax + line.tax());
-        total = Money.round(net + tax);
-        totalUsd = Money.round(total * exchangeRate);
+        net = net.add(line.total());
+        tax = tax.add(line.tax());
+        total = net.add(tax);
+        totalUsd = Money.round(total.multiply(exchangeRate));
     }
 
-    public void pay(LocalDate paidOn, Double amount) {
+    public void pay(LocalDate paidOn, BigDecimal sent) {
         requireOpen();
-        if (amount <= 0 || amount > balance())
+        var amount = Money.round(sent);
+        if (amount.signum() <= 0 || amount.compareTo(balance()) > 0)
             throw new IllegalArgumentException("Amount must be between 0.01 and " + balance());
         payments.add(new Payment(this, paidOn, amount));
-        if (paid() == total) status = Status.PAID;
+        if (balance().signum() == 0) status = Status.PAID;
     }
 
     public void cancel() {
@@ -93,12 +95,12 @@ public class Invoice {
         if (status != Status.OPEN) throw new IllegalStateException("Invoice is " + status);
     }
 
-    public Double paid() {
-        return Money.round(payments.stream().mapToDouble(Payment::amount).sum());
+    public BigDecimal paid() {
+        return payments.stream().map(Payment::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    public Double balance() {
-        return Money.round(total - paid());
+    public BigDecimal balance() {
+        return total.subtract(paid());
     }
 
     public Long getId() {
@@ -129,23 +131,23 @@ public class Invoice {
         return status;
     }
 
-    public Double getNet() {
+    public BigDecimal getNet() {
         return net;
     }
 
-    public Double getTax() {
+    public BigDecimal getTax() {
         return tax;
     }
 
-    public Double getTotal() {
+    public BigDecimal getTotal() {
         return total;
     }
 
-    public Double getExchangeRate() {
+    public BigDecimal getExchangeRate() {
         return exchangeRate;
     }
 
-    public Double getTotalUsd() {
+    public BigDecimal getTotalUsd() {
         return totalUsd;
     }
 

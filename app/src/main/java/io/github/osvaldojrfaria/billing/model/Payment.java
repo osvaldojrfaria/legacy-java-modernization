@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -18,11 +19,11 @@ public class Payment {
     private Invoice invoice;
 
     private LocalDate paidOn;
-    private Double amount;
+    private BigDecimal amount;
 
     protected Payment() {}
 
-    Payment(Invoice invoice, LocalDate paidOn, Double amount) {
+    Payment(Invoice invoice, LocalDate paidOn, BigDecimal amount) {
         this.invoice = invoice;
         this.paidOn = paidOn;
         this.amount = amount;
@@ -32,7 +33,7 @@ public class Payment {
         return paidOn;
     }
 
-    public Double amount() {
+    public BigDecimal amount() {
         return amount;
     }
 }

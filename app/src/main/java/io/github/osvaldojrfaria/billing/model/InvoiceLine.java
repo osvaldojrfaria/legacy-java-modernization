@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import java.math.BigDecimal;
 
 @Entity
 public class InvoiceLine {
@@ -18,16 +19,16 @@ public class InvoiceLine {
 
     private String description;
     private Integer quantity;
-    private Double unitPrice;
-    private Double taxRate;
+    private BigDecimal unitPrice;
+    private BigDecimal taxRate;
 
     protected InvoiceLine() {}
 
-    InvoiceLine(Invoice invoice, String description, Integer quantity, Double unitPrice, Double taxRate) {
+    InvoiceLine(Invoice invoice, String description, Integer quantity, BigDecimal unitPrice, BigDecimal taxRate) {
         this.invoice = invoice;
         this.description = description;
         this.quantity = quantity;
-        this.unitPrice = unitPrice;
+        this.unitPrice = Money.round(unitPrice);
         this.taxRate = taxRate;
     }
 
@@ -39,19 +40,19 @@ public class InvoiceLine {
         return quantity;
     }
 
-    public Double unitPrice() {
+    public BigDecimal unitPrice() {
         return unitPrice;
     }
 
-    public Double taxRate() {
+    public BigDecimal taxRate() {
         return taxRate;
     }
 
-    public Double total() {
-        return Money.round(quantity * unitPrice);
+    public BigDecimal total() {
+        return Money.round(unitPrice.multiply(BigDecimal.valueOf(quantity)));
     }
 
-    Double tax() {
-        return Money.round(quantity * unitPrice * taxRate / 100);
+    BigDecimal tax() {
+        return Money.round(total().multiply(taxRate).movePointLeft(2));
     }
 }

@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -17,5 +18,5 @@ public record InvoiceRequest(
         @NotEmpty List<@Valid @NotNull Line> lines) {
 
     public record Line(
-            @NotBlank String description, @NotNull @Min(1) Integer quantity, @NotNull Double unitPrice, @NotNull Double taxRate) {}
+            @NotBlank String description, @NotNull @Min(1) Integer quantity, @NotNull BigDecimal unitPrice, @NotNull BigDecimal taxRate) {}
 }
