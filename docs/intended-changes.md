@@ -2,7 +2,7 @@
 
 The modern application must give the 51 recorded answers of the legacy one (`contract/golden/`).
 Where it should not, the new answer is in `contract/intended/`, one file per case, so every
-difference is visible in a diff. There are three kinds.
+difference is visible in a diff. There are 27: 3 successful answers and 24 errors, of three kinds.
 
 **Results that were wrong**
 

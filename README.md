@@ -1,14 +1,15 @@
 # Legacy Java modernization: a billing API
 
-From Java 8 and Spring Boot 2.7 to **Java 25 and Spring Boot 4.2**, step by step, with proof that
-clients do not notice.
+From Java 8 and Spring Boot 2.7 to **Java 25 and Spring Boot 4.2**, step by step, with proof of
+what changed for clients and what did not.
 
 `legacy/` is the kind of API many companies still run: invoices, payments and an overdue report,
 with `javax`, `java.util.Date`, money in `double` and three unit tests. It works, so nobody touches it.
 
 **The commit history is the deliverable.** Before any change, 50 requests and their answers were
-recorded (51 today). After each step the same requests must give the same answers, and the few that change on
-purpose are [listed one by one](docs/intended-changes.md).
+recorded (51 today). After each step the same requests must give the same answers, except for what changed on
+purpose, [listed case by case](docs/intended-changes.md): 3 wrong results corrected, and 24 errors in the
+standard format, which keep the fields that clients already read.
 
 ## Results
 
