@@ -6,8 +6,8 @@ clients do not notice.
 `legacy/` is the kind of API many companies still run: invoices, payments and an overdue report,
 with `javax`, `java.util.Date`, money in `double` and three unit tests. It works, so nobody touches it.
 
-**The commit history is the deliverable.** Before any change, 51 requests and their answers were
-recorded. After each step the same requests must give the same answers, and the few that change on
+**The commit history is the deliverable.** Before any change, 50 requests and their answers were
+recorded (51 today). After each step the same requests must give the same answers, and the few that change on
 purpose are [listed one by one](docs/intended-changes.md).
 
 ## Results
