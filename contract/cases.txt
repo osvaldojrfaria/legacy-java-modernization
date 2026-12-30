@@ -1,0 +1,58 @@
+# name | request | JSON body. They run in this order, on a fresh copy of the demo data.
+
+customers-all            | GET /api/customers
+customers-search         | GET /api/customers?name=BO
+customers-search-none    | GET /api/customers?name=zzz
+customers-search-quote   | GET /api/customers?name=o%27neill
+customers-search-percent | GET /api/customers?name=%25
+customers-trailing-slash | GET /api/customers/
+customer                 | GET /api/customers/9
+customer-missing         | GET /api/customers/999
+customer-id-is-text      | GET /api/customers/abc
+customer-new             | POST /api/customers | {"name": "Kiln & Co", "email": "hi@kiln.example", "country": "US"}
+customer-no-name         | POST /api/customers | {"name": " ", "email": "hi@kiln.example", "country": "US"}
+customer-long-country    | POST /api/customers | {"name": "Kiln", "email": "hi@kiln.example", "country": "USA"}
+customer-unknown-field   | POST /api/customers | {"name": "Loom", "email": "hi@loom.example", "country": "US", "vip": true}
+
+statement                | GET /api/customers/2/statement?from=2026-06-01&to=2026-08-31
+statement-empty          | GET /api/customers/2/statement?from=2020-01-01&to=2020-12-31
+statement-no-customer    | GET /api/customers/999/statement?from=2026-06-01&to=2026-08-31
+statement-bad-date       | GET /api/customers/2/statement?from=yesterday&to=2026-08-31
+statement-day-31-of-june | GET /api/customers/2/statement?from=2026-06-31&to=2026-08-31
+statement-no-dates       | GET /api/customers/2/statement
+
+overdue                  | GET /api/reports/overdue?date=2026-11-30
+overdue-early            | GET /api/reports/overdue?date=2026-07-15
+overdue-none             | GET /api/reports/overdue?date=2026-01-01
+
+invoice-open             | GET /api/invoices/1
+invoice-paid             | GET /api/invoices/3
+invoice-in-part          | GET /api/invoices/7
+invoice-cancelled        | GET /api/invoices/11
+invoice-in-euro          | GET /api/invoices/1?currency=EUR
+invoice-unknown-currency | GET /api/invoices/1?currency=XXX
+invoice-missing          | GET /api/invoices/999
+
+invoice-new              | POST /api/invoices | {"customerId": 1, "currency": "USD", "issueDate": "2026-11-02", "lines": [{"description": "Setup", "quantity": 3, "unitPrice": 19.99, "taxRate": 7.25}, {"description": "Support", "quantity": 1, "unitPrice": 100, "taxRate": 0}]}
+invoice-new-in-euro      | POST /api/invoices | {"customerId": 4, "currency": "EUR", "issueDate": "2026-11-02", "dueDate": "2026-11-15", "lines": [{"description": "Setup", "quantity": 2, "unitPrice": 45.50, "taxRate": 20}]}
+invoice-half-a-cent      | POST /api/invoices | {"customerId": 1, "currency": "USD", "issueDate": "2026-11-03", "lines": [{"description": "Labels", "quantity": 1, "unitPrice": 14.00, "taxRate": 7.25}, {"description": "Tape", "quantity": 1, "unitPrice": 2.90, "taxRate": 5}]}
+invoice-dates-as-text    | POST /api/invoices | {"customerId": 1, "currency": "USD", "issueDate": "soon", "lines": [{"description": "Setup", "quantity": 1, "unitPrice": 10, "taxRate": 0}]}
+invoice-no-lines         | POST /api/invoices | {"customerId": 1, "currency": "USD", "issueDate": "2026-11-02", "lines": []}
+invoice-zero-quantity    | POST /api/invoices | {"customerId": 1, "currency": "USD", "issueDate": "2026-11-02", "lines": [{"description": "Setup", "quantity": 0, "unitPrice": 10, "taxRate": 0}]}
+invoice-no-customer      | POST /api/invoices | {"customerId": 999, "currency": "USD", "issueDate": "2026-11-02", "lines": [{"description": "Setup", "quantity": 1, "unitPrice": 10, "taxRate": 0}]}
+invoice-not-json         | POST /api/invoices | {"customerId":
+
+pay-too-much             | POST /api/invoices/121/payments | {"paidOn": "2026-11-05", "amount": 1000}
+pay-nothing              | POST /api/invoices/121/payments | {"paidOn": "2026-11-05", "amount": 0}
+pay-no-date              | POST /api/invoices/121/payments | {"amount": 1}
+pay-dime-1               | POST /api/invoices/121/payments | {"paidOn": "2026-11-05", "amount": 0.10}
+pay-dime-2               | POST /api/invoices/121/payments | {"paidOn": "2026-11-05", "amount": 0.20}
+cancel-with-payments     | POST /api/invoices/121/cancel
+pay-the-rest             | POST /api/invoices/121/payments | {"paidOn": "2026-11-06", "amount": 164.02}
+pay-again                | POST /api/invoices/121/payments | {"paidOn": "2026-11-06", "amount": 1}
+cancel                   | POST /api/invoices/122/cancel
+cancel-again             | POST /api/invoices/122/cancel
+cancel-missing           | POST /api/invoices/999/cancel
+
+unknown-path             | GET /api/nothing
+wrong-method             | DELETE /api/customers/1

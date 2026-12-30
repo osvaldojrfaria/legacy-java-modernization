@@ -1,0 +1,15 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : [ {
+    "id" : 2,
+    "name" : "Blue Harbor Cafe",
+    "email" : "office@blueharbor.example",
+    "country" : "US"
+  }, {
+    "id" : 5,
+    "name" : "Elm Street Books",
+    "email" : "books@elmstreet.example",
+    "country" : "US"
+  } ]
+}

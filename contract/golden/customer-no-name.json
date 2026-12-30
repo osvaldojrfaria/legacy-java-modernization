@@ -1,0 +1,10 @@
+{
+  "status" : 400,
+  "type" : "application/json",
+  "body" : {
+    "timestamp" : "<now>",
+    "status" : 400,
+    "error" : "Bad Request",
+    "message" : "Invalid field: name"
+  }
+}

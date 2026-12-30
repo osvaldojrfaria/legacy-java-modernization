@@ -1,0 +1,105 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : [ {
+    "customerId" : 1,
+    "customerName" : "Acorn Tools",
+    "invoices" : 7,
+    "upTo30" : 709.86,
+    "upTo60" : 7527.67,
+    "upTo90" : 4905.93,
+    "over90" : 13885.83,
+    "lateFee" : 1286.1,
+    "total" : 28315.39
+  }, {
+    "customerId" : 2,
+    "customerName" : "Blue Harbor Cafe",
+    "invoices" : 6,
+    "upTo30" : 4870.88,
+    "upTo60" : 1730.73,
+    "upTo90" : 16290.25,
+    "over90" : 2675.14,
+    "lateFee" : 1122.78,
+    "total" : 26689.78
+  }, {
+    "customerId" : 3,
+    "customerName" : "Cedar & Sons",
+    "invoices" : 6,
+    "upTo30" : 6643.88,
+    "upTo60" : 472.65,
+    "upTo90" : 1679.56,
+    "over90" : 8015.83,
+    "lateFee" : 752.94,
+    "total" : 17564.86
+  }, {
+    "customerId" : 4,
+    "customerName" : "Delta Print",
+    "invoices" : 6,
+    "upTo30" : 2923.99,
+    "upTo60" : 2222.82,
+    "upTo90" : 5676.53,
+    "over90" : 6645.94,
+    "lateFee" : 776.0,
+    "total" : 18245.28
+  }, {
+    "customerId" : 5,
+    "customerName" : "Elm Street Books",
+    "invoices" : 6,
+    "upTo30" : 5116.73,
+    "upTo60" : 8145.97,
+    "upTo90" : 5358.42,
+    "over90" : 8245.64,
+    "lateFee" : 1169.81,
+    "total" : 28036.57
+  }, {
+    "customerId" : 6,
+    "customerName" : "Fjord Outdoor",
+    "invoices" : 6,
+    "upTo30" : 12103.33,
+    "upTo60" : 453.27,
+    "upTo90" : 0.0,
+    "over90" : 8384.76,
+    "lateFee" : 845.28,
+    "total" : 21786.64
+  }, {
+    "customerId" : 7,
+    "customerName" : "Granite Labs",
+    "invoices" : 6,
+    "upTo30" : 788.89,
+    "upTo60" : 2242.91,
+    "upTo90" : 2482.65,
+    "over90" : 12899.07,
+    "lateFee" : 996.79,
+    "total" : 19410.31
+  }, {
+    "customerId" : 8,
+    "customerName" : "Hana Ceramics",
+    "invoices" : 7,
+    "upTo30" : 3296.13,
+    "upTo60" : 6405.31,
+    "upTo90" : 4313.22,
+    "over90" : 11371.24,
+    "lateFee" : 1076.61,
+    "total" : 26462.51
+  }, {
+    "customerId" : 9,
+    "customerName" : "O'Neill Bikes",
+    "invoices" : 6,
+    "upTo30" : 4462.65,
+    "upTo60" : 8086.5,
+    "upTo90" : 0.0,
+    "over90" : 5238.8,
+    "lateFee" : 722.34,
+    "total" : 18510.29
+  }, {
+    "customerId" : 10,
+    "customerName" : "Juniper Studio",
+    "invoices" : 6,
+    "upTo30" : 6372.42,
+    "upTo60" : 1477.65,
+    "upTo90" : 2658.23,
+    "over90" : 10371.48,
+    "lateFee" : 974.1,
+    "total" : 21853.88
+  } ]
+}

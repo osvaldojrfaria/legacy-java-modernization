@@ -1,0 +1,10 @@
+{
+  "status" : 500,
+  "type" : "application/json",
+  "body" : {
+    "timestamp" : "<now>",
+    "status" : 500,
+    "error" : "Internal Server Error",
+    "message" : "org.hibernate.exception.SQLGrammarException: could not prepare statement"
+  }
+}

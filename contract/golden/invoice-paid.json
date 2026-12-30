@@ -1,0 +1,32 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : {
+    "id" : 3,
+    "number" : "INV-00003",
+    "customerId" : 2,
+    "customerName" : "Blue Harbor Cafe",
+    "currency" : "USD",
+    "issueDate" : "2026-06-05",
+    "dueDate" : "2026-07-05",
+    "status" : "PAID",
+    "net" : 521.8,
+    "tax" : 37.83,
+    "total" : 559.63,
+    "exchangeRate" : 1.0,
+    "totalUsd" : 559.63,
+    "paid" : 559.63,
+    "balance" : 0.0,
+    "lines" : [ {
+      "description" : "Consulting hours",
+      "quantity" : 4,
+      "unitPrice" : 130.45,
+      "taxRate" : 7.25,
+      "total" : 521.8
+    } ],
+    "payments" : [ {
+      "paidOn" : "2026-06-25",
+      "amount" : 559.63
+    } ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : {
+    "id" : 11,
+    "number" : "INV-00011",
+    "customerId" : 8,
+    "customerName" : "Hana Ceramics",
+    "currency" : "USD",
+    "issueDate" : "2026-06-17",
+    "dueDate" : "2026-07-17",
+    "status" : "CANCELLED",
+    "net" : 398.65,
+    "tax" : 46.93,
+    "total" : 445.58,
+    "exchangeRate" : 1.0,
+    "totalUsd" : 445.58,
+    "paid" : 0.0,
+    "balance" : 445.58,
+    "lines" : [ {
+      "description" : "Consulting hours",
+      "quantity" : 3,
+      "unitPrice" : 26.45,
+      "taxRate" : 0.0,
+      "total" : 79.35
+    }, {
+      "description" : "Annual license",
+      "quantity" : 5,
+      "unitPrice" : 26.55,
+      "taxRate" : 7.25,
+      "total" : 132.75
+    }, {
+      "description" : "Support plan",
+      "quantity" : 7,
+      "unitPrice" : 26.65,
+      "taxRate" : 20.0,
+      "total" : 186.55
+    } ],
+    "payments" : [ ]
+  }
+}

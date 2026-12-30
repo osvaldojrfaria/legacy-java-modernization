@@ -1,0 +1,10 @@
+{
+  "status" : 500,
+  "type" : "application/json",
+  "body" : {
+    "timestamp" : "<now>",
+    "status" : 500,
+    "error" : "Internal Server Error",
+    "message" : "Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; nested exception is java.lang.NumberFormatException: For input string: \"abc\""
+  }
+}

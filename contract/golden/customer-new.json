@@ -1,0 +1,10 @@
+{
+  "status" : 201,
+  "type" : "application/json",
+  "body" : {
+    "id" : 11,
+    "name" : "Kiln & Co",
+    "email" : "hi@kiln.example",
+    "country" : "US"
+  }
+}

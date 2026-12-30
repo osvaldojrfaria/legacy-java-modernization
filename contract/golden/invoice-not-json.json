@@ -1,0 +1,10 @@
+{
+  "status" : 500,
+  "type" : "application/json",
+  "body" : {
+    "timestamp" : "<now>",
+    "status" : 500,
+    "error" : "Internal Server Error",
+    "message" : "JSON parse error: Unexpected end-of-input within/between Object entries; nested exception is com.fasterxml.jackson.core.io.JsonEOFException: Unexpected end-of-input within/between Object entries\n at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 15]"
+  }
+}

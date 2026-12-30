@@ -1,0 +1,65 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : [ {
+    "customerId" : 5,
+    "customerName" : "Elm Street Books",
+    "invoices" : 1,
+    "upTo30" : 1568.67,
+    "upTo60" : 0.0,
+    "upTo90" : 0.0,
+    "over90" : 0.0,
+    "lateFee" : 37.13,
+    "total" : 1605.8
+  }, {
+    "customerId" : 6,
+    "customerName" : "Fjord Outdoor",
+    "invoices" : 1,
+    "upTo30" : 3722.97,
+    "upTo60" : 0.0,
+    "upTo90" : 0.0,
+    "over90" : 0.0,
+    "lateFee" : 83.15,
+    "total" : 3806.12
+  }, {
+    "customerId" : 7,
+    "customerName" : "Granite Labs",
+    "invoices" : 1,
+    "upTo30" : 8197.93,
+    "upTo60" : 0.0,
+    "upTo90" : 0.0,
+    "over90" : 0.0,
+    "lateFee" : 169.42,
+    "total" : 8367.35
+  }, {
+    "customerId" : 8,
+    "customerName" : "Hana Ceramics",
+    "invoices" : 1,
+    "upTo30" : 305.13,
+    "upTo60" : 0.0,
+    "upTo90" : 0.0,
+    "over90" : 0.0,
+    "lateFee" : 7.42,
+    "total" : 312.55
+  }, {
+    "customerId" : 9,
+    "customerName" : "O'Neill Bikes",
+    "invoices" : 1,
+    "upTo30" : 2512.65,
+    "upTo60" : 0.0,
+    "upTo90" : 0.0,
+    "over90" : 0.0,
+    "lateFee" : 56.95,
+    "total" : 2569.6
+  }, {
+    "customerId" : 10,
+    "customerName" : "Juniper Studio",
+    "invoices" : 1,
+    "upTo30" : 2896.28,
+    "upTo60" : 0.0,
+    "upTo90" : 0.0,
+    "over90" : 0.0,
+    "lateFee" : 61.79,
+    "total" : 2958.07
+  } ]
+}

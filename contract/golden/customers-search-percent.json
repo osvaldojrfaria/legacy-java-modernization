@@ -1,0 +1,55 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : [ {
+    "id" : 1,
+    "name" : "Acorn Tools",
+    "email" : "accounts@acorn.example",
+    "country" : "US"
+  }, {
+    "id" : 2,
+    "name" : "Blue Harbor Cafe",
+    "email" : "office@blueharbor.example",
+    "country" : "US"
+  }, {
+    "id" : 3,
+    "name" : "Cedar & Sons",
+    "email" : "billing@cedar.example",
+    "country" : "GB"
+  }, {
+    "id" : 4,
+    "name" : "Delta Print",
+    "email" : "finance@deltaprint.example",
+    "country" : "DE"
+  }, {
+    "id" : 5,
+    "name" : "Elm Street Books",
+    "email" : "books@elmstreet.example",
+    "country" : "US"
+  }, {
+    "id" : 6,
+    "name" : "Fjord Outdoor",
+    "email" : "post@fjord.example",
+    "country" : "NO"
+  }, {
+    "id" : 7,
+    "name" : "Granite Labs",
+    "email" : "ap@granite.example",
+    "country" : "US"
+  }, {
+    "id" : 8,
+    "name" : "Hana Ceramics",
+    "email" : "hello@hana.example",
+    "country" : "JP"
+  }, {
+    "id" : 9,
+    "name" : "O'Neill Bikes",
+    "email" : "shop@oneill.example",
+    "country" : "IE"
+  }, {
+    "id" : 10,
+    "name" : "Juniper Studio",
+    "email" : "studio@juniper.example",
+    "country" : "BR"
+  } ]
+}

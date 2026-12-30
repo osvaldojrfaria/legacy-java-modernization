@@ -1,0 +1,29 @@
+{
+  "status" : 201,
+  "type" : "application/json",
+  "body" : {
+    "id" : 122,
+    "number" : "INV-00122",
+    "customerId" : 4,
+    "customerName" : "Delta Print",
+    "currency" : "EUR",
+    "issueDate" : "2026-11-02",
+    "dueDate" : "2026-11-15",
+    "status" : "OPEN",
+    "net" : 91.0,
+    "tax" : 18.2,
+    "total" : 109.2,
+    "exchangeRate" : 1.1,
+    "totalUsd" : 120.12,
+    "paid" : 0.0,
+    "balance" : 109.2,
+    "lines" : [ {
+      "description" : "Setup",
+      "quantity" : 2,
+      "unitPrice" : 45.5,
+      "taxRate" : 20.0,
+      "total" : 91.0
+    } ],
+    "payments" : [ ]
+  }
+}

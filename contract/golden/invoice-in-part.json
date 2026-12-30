@@ -1,0 +1,38 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : {
+    "id" : 7,
+    "number" : "INV-00007",
+    "customerId" : 10,
+    "customerName" : "Juniper Studio",
+    "currency" : "USD",
+    "issueDate" : "2026-06-11",
+    "dueDate" : "2026-07-11",
+    "status" : "OPEN",
+    "net" : 3898.9,
+    "tax" : 445.52,
+    "total" : 4344.42,
+    "exchangeRate" : 1.0,
+    "totalUsd" : 4344.42,
+    "paid" : 1448.14,
+    "balance" : 2896.28,
+    "lines" : [ {
+      "description" : "Consulting hours",
+      "quantity" : 8,
+      "unitPrice" : 278.45,
+      "taxRate" : 20.0,
+      "total" : 2227.6
+    }, {
+      "description" : "Annual license",
+      "quantity" : 6,
+      "unitPrice" : 278.55,
+      "taxRate" : 0.0,
+      "total" : 1671.3
+    } ],
+    "payments" : [ {
+      "paidOn" : "2026-07-01",
+      "amount" : 1448.14
+    } ]
+  }
+}

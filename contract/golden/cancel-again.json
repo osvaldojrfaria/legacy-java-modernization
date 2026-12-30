@@ -1,0 +1,10 @@
+{
+  "status" : 409,
+  "type" : "application/json",
+  "body" : {
+    "timestamp" : "<now>",
+    "status" : 409,
+    "error" : "Conflict",
+    "message" : "Invoice is CANCELLED"
+  }
+}

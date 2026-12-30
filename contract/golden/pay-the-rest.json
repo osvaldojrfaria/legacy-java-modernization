@@ -1,0 +1,44 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : {
+    "id" : 121,
+    "number" : "INV-00121",
+    "customerId" : 1,
+    "customerName" : "Acorn Tools",
+    "currency" : "USD",
+    "issueDate" : "2026-11-02",
+    "dueDate" : "2026-12-02",
+    "status" : "OPEN",
+    "net" : 159.97,
+    "tax" : 4.35,
+    "total" : 164.32,
+    "exchangeRate" : 1.0,
+    "totalUsd" : 164.32,
+    "paid" : 164.32,
+    "balance" : 0.0,
+    "lines" : [ {
+      "description" : "Setup",
+      "quantity" : 3,
+      "unitPrice" : 19.99,
+      "taxRate" : 7.25,
+      "total" : 59.97
+    }, {
+      "description" : "Support",
+      "quantity" : 1,
+      "unitPrice" : 100.0,
+      "taxRate" : 0.0,
+      "total" : 100.0
+    } ],
+    "payments" : [ {
+      "paidOn" : "2026-11-05",
+      "amount" : 0.1
+    }, {
+      "paidOn" : "2026-11-05",
+      "amount" : 0.2
+    }, {
+      "paidOn" : "2026-11-06",
+      "amount" : 164.02
+    } ]
+  }
+}

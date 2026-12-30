@@ -1,0 +1,35 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : {
+    "id" : 1,
+    "number" : "INV-00001",
+    "customerId" : 8,
+    "customerName" : "Hana Ceramics",
+    "currency" : "USD",
+    "issueDate" : "2026-06-02",
+    "dueDate" : "2026-07-02",
+    "status" : "OPEN",
+    "net" : 282.55,
+    "tax" : 22.58,
+    "total" : 305.13,
+    "exchangeRate" : 1.0,
+    "totalUsd" : 305.13,
+    "paid" : 0.0,
+    "balance" : 305.13,
+    "lines" : [ {
+      "description" : "Support plan",
+      "quantity" : 2,
+      "unitPrice" : 56.45,
+      "taxRate" : 20.0,
+      "total" : 112.9
+    }, {
+      "description" : "Setup",
+      "quantity" : 3,
+      "unitPrice" : 56.55,
+      "taxRate" : 0.0,
+      "total" : 169.65
+    } ],
+    "payments" : [ ]
+  }
+}

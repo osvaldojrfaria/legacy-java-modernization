@@ -1,0 +1,23 @@
+{
+  "status" : 200,
+  "type" : "application/json",
+  "body" : {
+    "id" : 1,
+    "number" : "INV-00001",
+    "customerId" : 8,
+    "customerName" : "Hana Ceramics",
+    "currency" : "EUR",
+    "issueDate" : "2026-06-02",
+    "dueDate" : "2026-07-02",
+    "status" : "OPEN",
+    "net" : null,
+    "tax" : null,
+    "total" : 277.39,
+    "exchangeRate" : 1.1,
+    "totalUsd" : 305.13,
+    "paid" : null,
+    "balance" : null,
+    "lines" : null,
+    "payments" : null
+  }
+}
